@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f9f9f9;
+}
+.container {
+    width: 60%;
+    margin: auto;
+}
+.item {
+    background: white;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+button {
+    padding: 5px 10px;
+    background: green;
+    color: white;
+    border: none;
+}
+input {
+    padding: 5px;
+}
+.top {
+    display: flex;
+    justify-content: space-between;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="top">
+<h2>Dashboard</h2>
+<a href="/logout">Logout</a>
+</div>
+
+{% if role == 'seller' %}
+<form method="POST" action="/add_item">
+<input name="name" placeholder="Item" required>
+<input name="price" placeholder="Price" required>
+<button>Add</button>
+</form>
+{% endif %}
+
+<h3>Items</h3>
+
+{% for i in items %}
+<div class="item">
+{{ i.name }} - ₹{{ i.price }}
+<a href="/select/{{ i.id }}"><button>Buy</button></a>
+</div>
+{% endfor %}
+
+</div>
+</body>
+</html>
